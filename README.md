@@ -92,10 +92,10 @@ Copy [`.env.example`](.env.example) to `.env` for local development. `.env` is g
 cp .env.example .env
 ```
 
-| Variable               | Description                                                                                                                                                                                                                                                    |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PUBLIC_URL`           | Public URL of your site, used for canonical and OG image URLs. Falls back to the demo URL in `nuxt.config.ts`, so set it before deploying.                                                                                                                     |
-| `NUXT_OG_IMAGE_SECRET` | Signs OG image URLs. If empty, a new secret is generated each build, which is fine for a single instance. Set a stable value for multi-instance or rolling deploys, and in dev to silence the warning. Generate one with `bunx nuxt-og-image generate-secret`. |
+| Variable          | Description                                                                                                                                                                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PUBLIC_URL`      | Public URL of your site, used for canonical and OG image URLs. Falls back to the demo URL in `nuxt.config.ts`, so set it before deploying.                                                                                                                                |
+| `NUXT_APP_SECRET` | Signs OG image URLs (at least 32 characters). **Required for server deploys**: without it, OG image requests return 500 (pages still render). Not needed for `bun run generate`, where OG images are prerendered. Generate one with `bunx nuxt-og-image generate-secret`. |
 
 Set these as environment variables in your hosting provider rather than committing a `.env` file.
 
@@ -105,7 +105,7 @@ Set these as environment variables in your hosting provider rather than committi
 - **Static hosting**: run `bun run generate` and deploy `.output/public`. OG images are prerendered into `_og/`.
 - **Other platforms**: Nuxt picks a [deployment preset](https://nuxt.com/deploy) automatically on many hosts. Check the Nuxt deployment docs for yours.
 
-Before deploying, set `PUBLIC_URL`, and `NUXT_OG_IMAGE_SECRET` if you run more than one instance.
+Before deploying, set `PUBLIC_URL`, and `NUXT_APP_SECRET` if you deploy a server build.
 
 ## Project structure
 
